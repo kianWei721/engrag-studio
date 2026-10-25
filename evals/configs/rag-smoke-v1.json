@@ -1,0 +1,57 @@
+{
+  "version": "rag-smoke-256-v1",
+  "dataset": "evals/datasets/dense-retrieval-v1.json",
+  "dataset_sha256": "59c9eec47a7d697f82a3a280bc2c6db653423f68c1905cb0ad0a751cc7cb64ac",
+  "label_file": "evals/datasets/dense-retrieval-v1-labels.csv",
+  "model": "qwen3:1.7b",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "ollama_version": "0.40.10",
+  "context_tokens": 2048,
+  "max_output_tokens": 256,
+  "top_k": 5,
+  "think": false,
+  "temperature": 0,
+  "seed": 0,
+  "model_calls": 1,
+  "automatic_retries": 0,
+  "prompt_version": "rag-untrusted-json-v1",
+  "schema_version": "rag-answer-v1",
+  "case_timeout_seconds": 120,
+  "model_timeout_seconds": 90,
+  "container_memory_gib": 2,
+  "ollama_memory_gib": 3,
+  "batches": {
+    "c2": [
+      "A01",
+      "A04"
+    ],
+    "c3a": [
+      "A02",
+      "A03",
+      "A05",
+      "A06"
+    ],
+    "c3b": [
+      "A07",
+      "A08",
+      "A09",
+      "A10"
+    ],
+    "c3c": [
+      "A11",
+      "A12",
+      "N01",
+      "N02"
+    ],
+    "c3d": [
+      "N03",
+      "N04",
+      "I01",
+      "I02"
+    ],
+    "c3e": [
+      "S01",
+      "S02"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+[project]
+name = "engrag-studio"
+version = "0.1.0.dev0"
+description = "面向研发团队的 RAG 与 Agent 平台"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.15,<2",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "numpy>=2.2,<3",
+    "onnxruntime>=1.22,<2",
+    "pydantic-settings>=2.7,<3",
+    "qdrant-client>=1.20,<2",
+    "sqlalchemy>=2.0,<3",
+    "tokenizers>=0.21,<0.23",
+    "uvicorn>=0.34,<1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "pyyaml>=6,<7",
+    "ruff>=0.9,<1",
+]
+
+[build-system]
+requires = ["uv_build==0.13.5"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "engrag"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "qdrant: 需要明确启用并连接真实 Qdrant 的集成测试",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]

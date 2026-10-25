@@ -1,0 +1,14 @@
+FROM ghcr.io/astral-sh/uv:0.13.5-python3.12-trixie-slim@sha256:9b8477a5f2e2f96fa99eaecb7680c1c4c9f527926430f3b630bfb2c3641f8f20
+
+# Linux 虚拟环境与 Windows 环境分开，仅向项目挂载目录写入缓存。
+ENV UV_PROJECT_ENVIRONMENT=/workspace/.cache/linux-venv \
+    UV_CACHE_DIR=/workspace/.cache/uv-linux \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_NO_PROGRESS=1 \
+    UV_LINK_MODE=copy \
+    PYTHONPYCACHEPREFIX=/workspace/.cache/linux-pycache \
+    TMPDIR=/workspace/.cache/tmp-linux \
+    HOME=/workspace/.cache/linux-home
+
+WORKDIR /workspace/backend
+ENTRYPOINT ["uv", "--no-config", "run", "--locked"]
