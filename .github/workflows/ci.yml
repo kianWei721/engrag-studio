@@ -39,4 +39,8 @@ jobs:
       - name: Format check
         run: uv --no-config run --locked --offline --no-sync ruff format --check .
       - name: Default tests without model downloads or live services
-        run: uv --no-config run --locked --offline --no-sync pytest -p no:cacheprovider --junitxml=../.cache/ci-junit.xml
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          # Print the active test and thread stacks before a stuck test reaches the job timeout.
+          timeout --signal=TERM --kill-after=15s 600s uv --no-config run --locked --offline --no-sync pytest -vv -o faulthandler_timeout=60 -p no:cacheprovider --junitxml=../.cache/ci-junit.xml
