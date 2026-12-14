@@ -1,5 +1,17 @@
 # EngRAG Studio
 
+**RAG engineering preview: versioned knowledge, evidence-backed answers, and reproducible evaluation.**
+
+[架构](docs/architecture.md) · [阶段验收](tasks/phase-01.md) · [路线图](tasks/roadmap.md)
+
+| 验收维度 | README 记录的状态（2026-10-25 基线） |
+| --- | --- |
+| 文档接入、版本与索引 | P1 本地工程闭环已实现 |
+| 默认工程回归 | 588 通过、0 失败、14 跳过（独立目录；非本次重新运行） |
+| 真实问答质量 | 尚未通过最终验收 |
+| 真实干净克隆与远程 CI | 尚未验证（见阶段说明） |
+| 部署边界 | 本地单操作者预览，不是生产多租户系统 |
+
 面向 Java/Python 研发团队的 RAG 与智能研发 Agent 工程实践项目。采用模块化单体，逐步交付知识库、带引用问答、有限工作流、只读研发分析和效果评测。
 
 当前已实现 **P1本地工程闭环**：安全文档接入、不可变版本、真实E5索引、Dense Retrieval、Ollama问答及服务端引用构建。R1契约与来源保护已交付；R2-F实验执行通过，但回答事实与完整性仍未通过最终质量验收。引用合法、HTTP成功和检索命中均不代表答案正确。
