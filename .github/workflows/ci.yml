@@ -10,6 +10,20 @@ permissions:
 
 jobs:
   offline:
+    name: offline (${{ matrix.suite }})
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - suite: unit-and-history
+            args: tests/unit tests/history
+          - suite: integration-api-documents
+            args: tests/integration/test_api.py tests/integration/test_chat_asgi.py tests/integration/test_chat_real.py tests/integration/test_documents_api.py tests/integration/test_documents_failures.py tests/integration/test_documents_restart.py
+          - suite: integration-index-and-services
+            args: tests/integration/test_embedding_real.py tests/integration/test_generation_real.py tests/integration/test_index_builds.py tests/integration/test_index_consistency.py tests/integration/test_index_restart.py tests/integration/test_qdrant.py tests/integration/test_qdrant_persistence.py tests/integration/test_qdrant_storage.py
+          - suite: integration-rag-retrieval
+            args: tests/integration/test_rag_answers.py tests/integration/test_rag_r2_answers.py tests/integration/test_retrieval_api.py tests/integration/test_retrieval_real.py
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     container:
@@ -41,6 +55,7 @@ jobs:
       - name: Default tests without model downloads or live services
         env:
           PYTHONUNBUFFERED: "1"
+          TEST_PATHS: ${{ matrix.args }}
         run: |
           # Print the active test and thread stacks before a stuck test reaches the job timeout.
-          timeout --signal=TERM --kill-after=15s 600s uv --no-config run --locked --offline --no-sync pytest -vv -o faulthandler_timeout=60 -p no:cacheprovider --junitxml=../.cache/ci-junit.xml
+          timeout --signal=TERM --kill-after=15s 240s uv --no-config run --locked --offline --no-sync pytest -vv -o faulthandler_timeout=60 -p no:cacheprovider --junitxml=../.cache/ci-junit.xml $TEST_PATHS
